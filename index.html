@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Music Rise — Jogo de Música</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="brand"><span class="brand-dot"></span>MUSIC RISE</div>
+    <nav class="top-links">
+      <a href="#hub">Hub</a>
+      <a href="#story">História</a>
+      <a href="#team">Equipe</a>
+      <a href="#skills">Skills</a>
+      <a href="#shows">Shows</a>
+      <a href="#contracts">Contratos</a>
+      <a href="#awards">Prêmios</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section id="hero" class="hero">
+    <div class="layer" id="hero-back"></div>
+    <div class="layer" id="hero-mid"></div>
+    <div class="layer" id="hero-front"></div>
+    <div class="overlay"></div>
+    <div class="hero-caption">
+      <div class="hero-inner">
+        <span class="stage-pill">
+          <span class="stage-dot"></span><span>Estágio</span>
+          <b id="stage-name">Home Studio</b>
+        </span>
+        <div class="title">Music Rise</div>
+        <div class="blurb" id="stage-blurb">Laptop, mic básico e muita criatividade.</div>
+        <div class="hero-row">
+          <button class="btn gold" onclick="openStart()">▶ Novo Jogo</button>
+          <button class="btn ghost" onclick="goTo('#hub')">⏱ Continuar carreira</button>
+        </div>
+        <div class="progress-strip">
+          <span>Próximo estágio</span>
+          <div class="progress-bar"><div id="stage-progress" class="progress-bar-inner"></div></div>
+          <div class="stage-icons" id="stage-icons"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container grid cols-3">
+    <!-- COLUNA ESQUERDA -->
+    <div>
+      <!-- HUB -->
+      <section id="hub" class="panel">
+        <h2>Seu Estúdio</h2>
+        <p class="sub">Gerencie sua carreira semana a semana.</p>
+        <div class="stack topgap">
+          <button class="btn small ghost" onclick="goTo('#compose')">🎚 Compor</button>
+          <button class="btn small ghost" onclick="goTo('#record')">🎙 Gravar</button>
+          <button class="btn small ghost" onclick="goTo('#release')">📢 Lançar</button>
+          <button class="btn small ghost" onclick="goTo('#shows')">🎟 Shows</button>
+        </div>
+        <div class="topgap">
+          <div class="pill">
+            <span class="pill-dot"></span>
+            <span id="timeline-label">Semana 1 • Ano 1</span>
+          </div>
+        </div>
+        <div class="topgap">
+          <h3>Objetivos Atuais</h3>
+          <div class="obj-list" id="obj-list"></div>
+        </div>
+      </section>
+
+      <!-- COMPOR -->
+      <section id="compose" class="panel">
+        <h2>Compor Música</h2>
+        <div class="two-cols">
+          <div>
+            <p class="sub">Título</p>
+            <input id="song-title" placeholder="Minha faixa épica">
+          </div>
+          <div>
+            <p class="sub">BPM</p>
+            <input id="song-bpm" type="number" value="100">
+          </div>
+          <div>
+            <p class="sub">Tema</p>
+            <select id="song-theme"></select>
+          </div>
+          <div>
+            <p class="sub">Estilo (do artista)</p>
+            <input id="song-genre" disabled>
+          </div>
+          <div class="full">
+            <p class="sub">Letra</p>
+            <textarea id="song-lyrics" rows="3"></textarea>
+          </div>
+        </div>
+        <div class="two-cols topgap">
+          <div>
+            <p class="sub">Arranjo</p>
+            <input id="song-arr" class="range" type="range" min="40" max="95" value="60">
+          </div>
+          <div>
+            <p class="sub">Performance</p>
+            <input id="song-perf" class="range" type="range" min="40" max="95" value="60">
+          </div>
+        </div>
+        <div class="topgap">
+          <button class="btn small gold" onclick="addSong()">💾 Salvar Demo</button>
+        </div>
+        <div class="topgap">
+          <p class="sub">Suas Demos</p>
+          <div id="song-list" class="list"></div>
+        </div>
+      </section>
+
+      <!-- GRAVAR -->
+      <section id="record" class="panel">
+        <h2>Gravar</h2>
+        <div class="two-cols">
+          <div>
+            <p class="sub">Demo</p>
+            <select id="rec-song"></select>
+          </div>
+          <div>
+            <p class="sub">Estúdio</p>
+            <select id="rec-studio"></select>
+          </div>
+          <div>
+            <p class="sub">Produtor</p>
+            <select id="rec-producer"></select>
+          </div>
+          <div>
+            <p class="sub">Mix</p>
+            <select id="rec-mix"></select>
+          </div>
+          <div>
+            <p class="sub">Master</p>
+            <select id="rec-master"></select>
+          </div>
+        </div>
+        <p class="sub topgap" id="rec-summary">Qualidade: — / Custo: — / Semanas: —</p>
+        <button class="btn small gold topgap" onclick="doRecord()">🎛 Gravar & Mix/Master</button>
+      </section>
+
+      <!-- LANÇAR -->
+      <section id="release" class="panel">
+        <h2>Lançar</h2>
+        <div class="two-cols">
+          <div>
+            <p class="sub">Faixa</p>
+            <select id="rel-song"></select>
+          </div>
+          <div>
+            <p class="sub">Semanas desde o último lançamento</p>
+            <input id="rel-weeks" type="number" value="4">
+          </div>
+        </div>
+        <p class="sub topgap">Estratégia</p>
+        <div class="stack" id="rel-strats"></div>
+        <label class="sub small">
+          <input id="rel-live" type="checkbox"> Usar /api/trends (quando estiver disponível)
+        </label>
+        <button class="btn small gold topgap" onclick="launch()">🚀 Lançar Single</button>
+        <p class="sub topgap" id="rel-score">Aceitação estimada: —</p>
+      </section>
+
+      <!-- SHOWS -->
+      <section id="shows" class="panel">
+        <h2>Shows & Turnês</h2>
+        <p class="sub">Escolha o tipo de show e sinta o impacto na carreira.</p>
+        <div class="two-cols topgap">
+          <button class="btn small ghost" onclick="playShow('bar')">🍺 Bar / Pub</button>
+          <button class="btn small ghost" onclick="playShow('club')">🎧 Clube / Balada</button>
+          <button class="btn small ghost" onclick="playShow('theater')">🎭 Teatro</button>
+          <button class="btn small ghost" onclick="playShow('arena')">🏟 Arena</button>
+        </div>
+        <p class="sub topgap" id="show-result">Nenhum show realizado ainda.</p>
+      </section>
+    </div>
+
+    <!-- COLUNA DIREITA -->
+    <aside class="panel">
+      <div class="avatar-row">
+        <div class="avatar-circle"><img id="avatar-img" src="" alt="avatar"></div>
+        <div>
+          <div id="player-name" class="player-name">Artista — Solo</div>
+          <div id="player-line" class="avatar-meta">Pop · 🇧🇷 SP</div>
+          <div id="timeline-small" class="avatar-meta">Semana 1 • Ano 1</div>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat">
+          <div id="stat-level" class="stat-main">Lv 1</div>
+          <div class="stat-label">Nível</div>
+        </div>
+        <div class="stat">
+          <div id="stat-fans" class="stat-main">500</div>
+          <div class="stat-label">Fãs</div>
+        </div>
+        <div class="stat">
+          <div id="stat-rep" class="stat-main">10</div>
+          <div class="stat-label">Reputação</div>
+        </div>
+        <div class="stat">
+          <div id="stat-money" class="stat-main">$ 1.000</div>
+          <div class="stat-label">Dinheiro</div>
+        </div>
+        <div class="stat">
+          <div id="stat-energy" class="stat-main">100%</div>
+          <div class="stat-label">Energia</div>
+        </div>
+        <div class="stat">
+          <div id="stat-mental" class="stat-main">100%</div>
+          <div class="stat-label">Saúde mental</div>
+        </div>
+      </div>
+      <p class="sub topgap">Versão v2.0 • Criado por <b>Jonatan Vale</b></p>
+      <div class="topgap">
+        <h3>Próximo Marco</h3>
+        <p class="sub" id="milestone-text">Grave uma música com qualidade ≥ 75.</p>
+      </div>
+
+      <!-- HISTÓRIA (mini preview) -->
+      <div class="topgap story-preview">
+        <h3>História</h3>
+        <p class="sub" id="story-summary">Você está na fase: <b>Começo Difícil</b>.</p>
+        <button class="btn small ghost" onclick="goTo('#story')">Ver decisões</button>
+      </div>
+    </aside>
+  </main>
+
+  <section id="story" class="panel container extra-panel">
+    <h2>História & Decisões</h2>
+    <p class="sub" id="story-text">
+      Você começa em um home studio improvisado, equilibrando contas e sonhos.
+    </p>
+    <div class="story-choices" id="story-choices"></div>
+  </section>
+
+  <section id="team" class="panel container extra-panel">
+    <h2>Equipe</h2>
+    <p class="sub">Construa relações com quem faz sua carreira acontecer.</p>
+    <div id="team-list" class="list topgap"></div>
+  </section>
+
+  <section id="skills" class="panel container extra-panel">
+    <h2>Skills & Evolução</h2>
+    <p class="sub">Distribua pontos para desbloquear habilidades.</p>
+    <p class="sub topgap">Pontos disponíveis: <b id="skill-points">0</b></p>
+    <div class="skills-grid topgap">
+      <div>
+        <h3>Artista</h3>
+        <div id="skills-artist" class="skill-list"></div>
+      </div>
+      <div>
+        <h3>Negócios</h3>
+        <div id="skills-biz" class="skill-list"></div>
+      </div>
+      <div>
+        <h3>Fã Base</h3>
+        <div id="skills-fans" class="skill-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contracts" class="panel container extra-panel">
+    <h2>Contratos & Gravadoras</h2>
+    <p class="sub">Escolha com quem você assina — e a que preço.</p>
+    <div id="contract-current" class="topgap sub">Nenhum contrato assinado.</div>
+    <h3 class="topgap">Propostas Disponíveis</h3>
+    <div id="contract-list" class="list"></div>
+  </section>
+
+  <section id="mental" class="panel container extra-panel">
+    <h2>Saúde Mental & Equilíbrio</h2>
+    <p class="sub">Tudo tem um custo. Cuide da sua mente.</p>
+    <div class="two-cols topgap">
+      <button class="btn small ghost" onclick="doRest('light')">☕ Dia leve</button>
+      <button class="btn small ghost" onclick="doRest('family')">👨‍👩‍👧 Família & amigos</button>
+      <button class="btn small ghost" onclick="doRest('therapy')">🧠 Terapia / Mentoria</button>
+      <button class="btn small ghost" onclick="doRest('retreat')">🌄 Retiro criativo</button>
+    </div>
+    <p class="sub topgap" id="mental-result">Escolha uma atividade para recuperar energia e saúde mental.</p>
+  </section>
+
+  <section id="rivals" class="panel container extra-panel">
+    <h2>Rivais & Colaborações</h2>
+    <p class="sub">A cena musical nunca é só você.</p>
+    <div id="rival-info" class="topgap sub">Nenhum rival ativo ainda.</div>
+    <div class="topgap two-cols">
+      <button class="btn small ghost" onclick="handleRival('collab')">🤝 Tentar feat</button>
+      <button class="btn small ghost" onclick="handleRival('feud')">🔥 Alimentar rivalidade</button>
+    </div>
+  </section>
+
+  <section id="awards" class="panel container extra-panel">
+    <h2>Prêmios & Legado</h2>
+    <p class="sub">Veja os marcos que você já conquistou.</p>
+    <div id="award-list" class="list topgap"></div>
+  </section>
+
+  <footer class="container footer">
+    <small>© Music Rise — protótipo cinematográfico mobile/desktop</small>
+  </footer>
+
+  <!-- START / ONBOARDING -->
+  <div id="start" class="start">
+    <div class="bg">
+      <div class="slide active" style="background-image:url('https://images.unsplash.com/photo-1511379938547-c1f69419868d?q=80&w=1600&auto=format&fit=crop');"></div>
+      <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?q=80&w=1600&auto=format&fit=crop');"></div>
+      <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1513863329455-6a59b73b16ee?q=80&w=1600&auto=format&fit=crop');"></div>
+    </div>
+    <div class="veil"></div>
+    <div class="content">
+      <div class="logo">MUSIC RISE</div>
+      <div class="logo-sub">SIMULADOR DE CARREIRA MUSICAL</div>
+      <div class="start-card">
+        <h2>Monte sua carreira</h2>
+        <div class="two-cols">
+          <div>
+            <p class="sub">Carreira</p>
+            <div class="stack">
+              <button class="btn small" id="mode-solo">Solo</button>
+              <button class="btn small ghost" id="mode-band">Banda</button>
+            </div>
+          </div>
+          <div>
+            <p class="sub">Estilo</p>
+            <select id="pick-genre"></select>
+          </div>
+          <div>
+            <p class="sub">Nome Artístico</p>
+            <input id="pick-name" placeholder="Artista">
+          </div>
+          <div>
+            <p class="sub">País</p>
+            <select id="pick-country"></select>
+          </div>
+          <div>
+            <p class="sub">Estado</p>
+            <select id="pick-state"></select>
+          </div>
+        </div>
+      </div>
+      <p class="credit">Criado por <b>Jonatan Vale</b></p>
+      <button class="btn gold start-btn" onclick="startGame()">Começar</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast">Salvo.</div>
+  <div id="event" class="event">
+    <div class="event-tag" id="event-tag">Evento</div>
+    <div class="event-title" id="event-title">Algo aconteceu…</div>
+    <div id="event-body">Descrição do evento.</div>
+    <div class="event-footer">
+      <span id="event-impact">Impacto: +0 fãs, $0</span>
+      <button class="btn small ghost" onclick="hideEvent()">OK</button>
+    </div>
+  </div>
+
+  <!-- HUD MOBILE -->
+  <nav class="hud">
+    <div class="grid hud-grid">
+      <a href="#hub"><div class="hud-icon">🏠</div>Hub</a>
+      <a href="#compose"><div class="hud-icon">🎚</div>Compor</a>
+      <a href="#record"><div class="hud-icon">🎙</div>Gravar</a>
+      <a href="#shows"><div class="hud-icon">🎟</div>Shows</a>
+      <a href="#story"><div class="hud-icon">📖</div>História</a>
+    </div>
+  </nav>
+
+  <script src="game.js"></script>
+</body>
+</html>
